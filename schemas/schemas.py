@@ -34,14 +34,14 @@ class Cita(CitaBase):
 # Esquemas para Pacientes
 class PacienteBase(BaseModel):
     nombre: str
-    curp: str
-    telefono: Optional[str] = None
+    edad: int        
+    tipo_sangre: str 
 
 class PacienteCreate(PacienteBase):
     pass
 
 class Paciente(PacienteBase):
     id: int
-    citas: List[Cita] = []
+
     class Config:
         from_attributes = True
